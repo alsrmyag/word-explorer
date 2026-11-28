@@ -329,6 +329,13 @@ button:disabled{cursor:default}
 .snackgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;width:100%}
 .snk{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-size:16px}
 .snk span{font-size:42px;line-height:1.1}.snk small{font-family:var(--body);color:var(--ink-soft);font-weight:700}.snk.want{border-color:#ffcf33;background:#fff3c4}.snk:disabled{opacity:.4}
+.momside{position:absolute;left:4%;bottom:6%}
+.bstroll{position:absolute;right:6%;bottom:6%;font-size:80px;line-height:1}.brattle{position:absolute;right:28%;bottom:8%;font-size:44px}
+.growbar{display:flex;align-items:center;gap:8px;font-size:24px}.growbar .b{flex:1;height:18px;border-radius:9px;background:#e6eef5;overflow:hidden}.growbar .b i{display:block;height:100%;background:linear-gradient(90deg,#7ad37a,#ffd23f)}
+.kidcat{position:absolute;bottom:4%;display:flex;flex-direction:column;align-items:center;z-index:1}.kidcat small{font-weight:800;color:#6b4b2a}
+.babyin{position:absolute;left:30%;bottom:5%;background:none;border:0;padding:0;z-index:3;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.babycard{background:#e8f4ff;box-shadow:0 0 0 3px #7cc0ff}.babycard.done{background:#f1f7ff;box-shadow:none}
 .room.night{filter:brightness(.55) saturate(.8);transition:filter .8s}
 .walkscene{position:relative;width:min(900px,96vw);height:min(460px,70vh);border-radius:28px;overflow:hidden}
 .walkscene .wth{position:absolute;bottom:38%;font-size:64px}
@@ -649,7 +656,7 @@ function topbar(){
     <div class="logo" id="logo"><div class="comp">🧭</div><div><h1>Word Explorer</h1><small>단어 탐험대</small></div></div>
     <div class="spacer"></div>
     <button class="navb ${view==='home'?'on':''}" data-nav="home"><span class="i">🏝️</span><span>Today</span></button>
-    <button class="navb ${view==='cat'||view==='shop'?'on':''}" data-nav="cat"><span class="i">🐱</span><span>${esc(S.cat.name)}</span></button>
+    <button class="navb ${view==='cat'||view==='shop'||view==='baby'?'on':''}" data-nav="cat"><span class="i">🐱</span><span>${esc(S.cat.name)}</span></button>
     <button class="navb ${view==='plan'?'on':''}" data-nav="plan"><span class="i">📅</span><span>To-do</span>${(()=>{try{const n=remaining().length;return n?`<em class="nbadge">${n}</em>`:'';}catch(e){return '';}})()}</button>
     <button class="navb ${view==='map'?'on':''}" data-nav="map"><span class="i">🗺️</span><span>Map</span></button>
     <button class="navb ${view==='book'?'on':''}" data-nav="book"><span class="i">🗂️</span><span>Cards</span></button>
@@ -1212,6 +1219,13 @@ const SHOP=[
   {id:'icecream', cat:'snack', i:'🍦', en:'Ice Cream', ko:'아이스크림', price:3, inv:'icecream', n:1},
   {id:'cheese', cat:'snack', i:'🧀', en:'Cheese', ko:'치즈', price:2, inv:'cheese', n:1},
   {id:'shrimp', cat:'snack', i:'🍤', en:'Shrimp', ko:'새우', price:3, inv:'shrimp', n:1},
+  {id:'bmilk', cat:'baby', i:'🍼', en:'Baby Milk x2', ko:'아기 우유 2개', price:2, inv:'bmilk', n:2},
+  {id:'diaper', cat:'baby', i:'🧷', en:'Diapers x3', ko:'기저귀 3장', price:3, inv:'diaper', n:3},
+  {id:'bsnack', cat:'baby', i:'🍮', en:'Baby Pudding', ko:'아기 간식 (푸딩)', price:2, inv:'bsnack', n:1},
+  {id:'bib', cat:'baby', i:'🩷', en:'Bib', ko:'턱받이', price:5, tool:1},
+  {id:'rattle', cat:'baby', i:'🪇', en:'Rattle', ko:'딸랑이', price:6, tool:1},
+  {id:'bbrush', cat:'baby', i:'🪥', en:'Baby Toothbrush', ko:'아기 칫솔', price:5, tool:1},
+  {id:'stroller', cat:'baby', i:'🛒', en:'Stroller', ko:'유모차', price:15, tool:1},
   {id:'harness', cat:'fun', i:'🦮', en:'Harness', ko:'산책 하네스', price:12, tool:1},
   {id:'walkbag', cat:'fun', i:'🎒', en:'Walk Bag', ko:'산책 가방 (간식·물)', price:2, inv:'walkbag', n:1},
   {id:'balloon', cat:'fun', i:'🎈', en:'Balloons', ko:'풍선 한 묶음', price:3, inv:'balloon', n:1},
@@ -1269,10 +1283,10 @@ const FURS={orange:{f:'#f6a95c',d:'#d9803a',b:'#fff1df',ko:'주황',en:'Orange'}
 const WALLS={pink:'#ffe6ef',mint:'#dff7ec',sky:'#ddefff',lemon:'#fff6c9',lilac:'#ece3ff'};
 const SALON_PRICE=6;
 function towerSVG(col){ return `<svg viewBox="0 0 120 230" class="tw" aria-label="cat tower"><rect x="20" y="40" width="14" height="180" fill="#d8b98c"/><rect x="82" y="110" width="14" height="110" fill="#d8b98c"/>${[60,90,130,170,200].map(y=>`<path d="M20 ${y} h14 M82 ${y+10} h14" stroke="#a4835a" stroke-width="3"/>`).join('')}<rect x="4" y="210" width="112" height="16" rx="6" fill="${col}"/><rect x="60" y="104" width="56" height="12" rx="6" fill="${col}"/><rect x="2" y="30" width="50" height="14" rx="7" fill="${col}"/><ellipse cx="27" cy="26" rx="22" ry="9" fill="${col}" opacity=".7"/><circle cx="96" cy="140" r="8" fill="#ff6a8a"/><path d="M96 116 v16" stroke="#555" stroke-width="2"/></svg>`; }
-const SHOPCATS=[{id:'care',en:'Food & Care',ko:'먹이·돌봄',i:'🍽️'},{id:'snack',en:'Snacks',ko:'간식',i:'🍰'},{id:'fun',en:'Walk & Party',ko:'산책·파티',i:'🎈'},{id:'special',en:'Gifts',ko:'선물',i:'🎁'},{id:'clothes',en:'Clothes',ko:'옷',i:'👕'},{id:'shoes',en:'Shoes',ko:'신발',i:'👟'},{id:'acc',en:'Accessories',ko:'액세서리',i:'🎀'},{id:'home',en:'Bed & Toys',ko:'침대·장난감',i:'🛏️'},{id:'room',en:'Furniture',ko:'가구·벽지',i:'🪞'}];
+const SHOPCATS=[{id:'care',en:'Food & Care',ko:'먹이·돌봄',i:'🍽️'},{id:'snack',en:'Snacks',ko:'간식',i:'🍰'},{id:'fun',en:'Walk & Party',ko:'산책·파티',i:'🎈'},{id:'baby',en:'Baby',ko:'아기용품',i:'🍼'},{id:'special',en:'Gifts',ko:'선물',i:'🎁'},{id:'clothes',en:'Clothes',ko:'옷',i:'👕'},{id:'shoes',en:'Shoes',ko:'신발',i:'👟'},{id:'acc',en:'Accessories',ko:'액세서리',i:'🎀'},{id:'home',en:'Bed & Toys',ko:'침대·장난감',i:'🛏️'},{id:'room',en:'Furniture',ko:'가구·벽지',i:'🪞'}];
 let catSeq=0;
 function catSVG(o){
-  o=o||{}; const c=S.cat; const size=o.size||200; const id='cc'+(catSeq++);
+  o=o||{}; const c=o.cat||S.cat; const size=o.size||200; const id='cc'+(catSeq++);
   const body=c.wear.body&&SHOPBY[c.wear.body], feet=c.wear.feet&&SHOPBY[c.wear.feet];
   const FC=FURS[c.fur]||FURS.orange; const fur=FC.f, dark=FC.d, belly=FC.b;
   const mood=o.mood||(c.sick?'sick':'normal');
@@ -1294,7 +1308,7 @@ function catSVG(o){
   const acc=[]; const head=c.wear.head&&SHOPBY[c.wear.head], face=c.wear.face&&SHOPBY[c.wear.face], neck=c.wear.neck&&SHOPBY[c.wear.neck];
   if(head) acc.push(`<span class="acc" style="top:${head.id==='bow'||head.id==='flower'?'12%':'7%'};left:${head.id==='bow'||head.id==='flower'?'66%':'50%'};font-size:${size*.3}px">${head.id==='phat'?PHAT:head.i}</span>`);
   if(face) acc.push(`<span class="acc" style="top:40%;font-size:${size*.3}px">${face.i}</span>`);
-  if(neck) acc.push(`<span class="acc" style="top:${neck.id==='bell'?'62%':'58%'};font-size:${size*(neck.id==='bell'?.14:.26)}px">${neck.i}</span>`);
+  if(neck) acc.push(`<span class="acc" style="top:${neck.id==='bell'?'62%':'58%'};font-size:${size*(neck.id==='bell'?.14:.26)}px">${neck.id==='bib'?BIB:neck.i}</span>`);
   if(c.sick&&mood==='sick') acc.push(`<span class="acc" style="top:52%;left:66%;font-size:${size*.16}px">🌡️</span>`);
   return `<div class="catw" style="width:${size}px"><svg viewBox="0 0 200 232" aria-label="cat">
     <defs><clipPath id="${id}"><ellipse cx="100" cy="172" rx="50" ry="52"/></clipPath></defs>
@@ -1362,7 +1376,8 @@ function catMood(){
 function catRoom(o){
   o=o||{}; view='cat'; tickCat(); const c=S.cat;
   if(!c.named){ return nameCat(()=>catRoom(o)); }
-  ensureWish(); const wi=wishInfo(c.wish);
+  if(maybeBirth()) return;
+  ensureWish(); const wi=wishInfo(c.wish); if(c.baby) babyTick(); const bn=c.baby&&babyNeed();
   const bed=c.wear.bed&&SHOPBY[c.wear.bed], toy=c.wear.toy&&SHOPBY[c.wear.toy];
   const md=catMood();
   const W=k=>c.wear[k]&&SHOPBY[c.wear[k]];
@@ -1385,6 +1400,8 @@ function catRoom(o){
         <div class="bowl">🥣</div>
         ${poops}
         <div class="bubble"><button class="sm" data-say="${esc(md.en)}">🔊</button><div>${esc(md.en)}<small>${esc(md.ko)}</small></div></div>
+        ${(c.kids||[]).slice(-3).map((k,i)=>`<div class="kidcat" style="right:${4+i*13}%" title="${esc(k.name)}">${catSVG({size:95,mood:'happy',cat:{wear:{},fur:k.fur,sick:false}})}<small>${esc(k.name)}</small></div>`).join('')}
+        ${c.baby?`<button class="babyin" id="babyin" aria-label="baby">${catSVG({size:70,mood:'happy',cat:babyCat(c.baby)})}</button>`:''}
         <div class="stagecat" id="scat">${catSVG({size:Math.min(290,Math.max(190,innerWidth*.24)), mood:c.sick?'sick':(c.energy<40?'sleepy':(c.joy>70?'happy':'normal'))})}</div>
       </div>
       <div class="catside">
@@ -1392,6 +1409,7 @@ function catRoom(o){
         ${bar('🍗',c.food,'밥')}${bar('🛁',Math.max(0,(c.clean==null?80:c.clean)-c.poops*15),'깨끗')}${bar('💗',c.joy,'기분')}${bar('😴',c.energy,'잠')}
         ${c.sick?'<div class="hint">🤧 감기에 걸렸어요. 감기약을 먹이면 금방 나아요.</div>':''}
         ${wi?`<button class="wishcard" id="wish"><span class="wi">${wi.i}</span><span><b>💭 ${esc(c.name)}의 소원</b><br>${esc(wi.ko)} <small>🪙 ${wi.price}</small></span></button>`:`<div class="wishcard done"><span class="wi">💖</span><span>소원을 들어줬어요! 조금 있으면 새 소원이 생겨요.</span></div>`}
+        ${c.baby?`<button class="wishcard babycard ${bn?'':'done'}" id="tobaby"><span class="wi">🍼</span><span><b>아기 ${esc(c.baby.name)} 돌보기</b> · 성장 ${Math.round(c.baby.g)}%<br>${bn?esc(bn.ko):'잘 지내고 있어요 💗'}</span></button>`:''}
         <div class="acts">
           <button class="act ${c.food<50?'hot':''}" id="feed" data-k="food"><span class="i">🥫</span>밥 주기<small>밥 ${c.inv.food}개</small></button>
           <button class="act ${needOf('snack')?'hot':''}" id="snack"><span class="i">${needOf('snack')?SHOPBY[crave().id].i:'🍪'}</span>간식 주기<small>${needOf('snack')?'오늘 먹고 싶은 간식!':'간식 고르기'}</small></button>
@@ -1412,7 +1430,7 @@ function catRoom(o){
       </div>
     </div></div>`;
   bindTop(); bindSay();
-  $('#feed').onclick=()=>feedCat('food'); $('#snack').onclick=snackPicker; $('#teeth').onclick=brushTeeth; $('#nails').onclick=trimNails; $('#sleep').onclick=sleepCat; $('#walk').onclick=goWalk; $('#vet').onclick=vetVisit; if($('#paws')) $('#paws').onclick=pawWipe; if($('#party')) $('#party').onclick=birthdayParty; $('#clean').onclick=()=>cleanPoop(); $('#bath').onclick=giveBath; $('#salon').onclick=salon; $$('[data-fu]').forEach(b=>b.onclick=()=>tapFurn(b.dataset.fu)); $('#med').onclick=giveMed; $('#play').onclick=pickCard; $('#shop').onclick=()=>shop();
+  $('#feed').onclick=()=>feedCat('food'); if($('#tobaby')) $('#tobaby').onclick=()=>babyRoom(); if($('#babyin')) $('#babyin').onclick=()=>babyRoom(); $('#snack').onclick=snackPicker; $('#teeth').onclick=brushTeeth; $('#nails').onclick=trimNails; $('#sleep').onclick=sleepCat; $('#walk').onclick=goWalk; $('#vet').onclick=vetVisit; if($('#paws')) $('#paws').onclick=pawWipe; if($('#party')) $('#party').onclick=birthdayParty; $('#clean').onclick=()=>cleanPoop(); $('#bath').onclick=giveBath; $('#salon').onclick=salon; $$('[data-fu]').forEach(b=>b.onclick=()=>tapFurn(b.dataset.fu)); $('#med').onclick=giveMed; $('#play').onclick=pickCard; $('#shop').onclick=()=>shop();
   const wb=$('#wish'); if(wb) wb.onclick=()=>{ const w=c.wish; speak(wi.en); if(w.k==='salon') salon(); else if(w.k==='item') shop(wi.tab); else if(c.inv[w.k]>0) giveSnack(w.k); else shop('snack'); };
   $$('[data-poop]').forEach(p=>p.onclick=()=>cleanPoop());
   if(o.play) setTimeout(()=>playCard(o.play),300);
@@ -1661,6 +1679,144 @@ function walkScene(p,rain){
     hearts(6,'🐾'); speak('That was so fun! Oh no, my paws are muddy!'); toast('산책 재밌었어요! 기분 +15 · 발이 더러워졌어요 🐾'); },4200);
 }
 
+
+/* ================= BABY KITTEN (11-28, oz: 그렇게 만들어줘) =================
+   The cat has a baby. Elena raises it to a big cat: milk, snack (needs a bib), play (rattle), 치카, diapers,
+   sleep, stroller walk. Each cared-for need = growth points (max 12 a day, 100 = grown, about 9 days).
+   Grown kittens stay in the room; a new baby comes 2 days later. */
+const BIB='<svg viewBox="0 0 40 36" width="1.1em" height="1em" style="vertical-align:middle"><path d="M6 4 Q20 14 34 4 L36 18 Q36 34 20 34 Q4 34 4 18 Z" fill="#fff" stroke="#ff8fb8" stroke-width="3"/><circle cx="20" cy="22" r="4" fill="#ffd1e3"/></svg>';
+const B_DAYCAP=12;
+function babyStage(g){ return g>=100?{ko:'큰 고양이',en:'Big cat'}:g>=60?{ko:'꼬마 고양이',en:'Little cat'}:g>=25?{ko:'아기 고양이',en:'Baby kitten'}:{ko:'갓난 아기 고양이',en:'Newborn kitten'}; }
+function babyCat(b){ return {wear:has('bib')?{neck:'bib'}:{}, fur:b.fur, sick:false}; }
+function babyTick(){
+  const c=S.cat; careInit(); const b=c.baby; if(!b) return; const now=Date.now(), h=Math.max(0,(now-(b.tick||now))/36e5);
+  b.milk=Math.max(0,b.milk-9*h); b.joy=Math.max(0,b.joy-6*h); b.sleep=Math.max(0,b.sleep-7*h); b.tick=now;
+  if(!b.wet && now-(b.dryAt||now)>3*36e5) b.wet=true;
+  if(b.teethAt==null) b.teethAt=now;
+}
+function maybeBirth(){
+  const c=S.cat; if(!c.named||c.baby||c.born==null||dayNum()-c.born<3) return false;
+  if(c.nextBabyDay!=null && dayNum()<c.nextBabyDay) return false;
+  const furs=Object.keys(FURS);
+  c.baby={name:'', fur:rnd(furs), g:0, gDay:dayNum(), gToday:0, milk:60, joy:60, sleep:70, wet:false, dryAt:Date.now(), teethAt:Date.now(), tick:Date.now(), born:dayNum()};
+  c.inv.bmilk=(c.inv.bmilk||0)+2; c.inv.diaper=(c.inv.diaper||0)+3; save();
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="sheet" style="align-items:center;text-align:center"><h2 style="font-family:var(--display);margin:0">🎉 ${esc(c.name)}가 아기를 낳았어요! 🎉</h2>
+    <div style="display:flex;align-items:flex-end;gap:10px">${catSVG({size:150,mood:'happy'})}${catSVG({size:80,mood:'happy',cat:babyCat(c.baby)})}</div>
+    <div style="font-size:19px">아기 고양이를 잘 돌봐서 큰 고양이로 키워 주세요! 선물로 아기 우유 2개, 기저귀 3장을 줄게요.</div>
+    <input class="namein" id="bn" maxlength="12" placeholder="아기 이름" aria-label="Baby name">
+    <button class="big-btn green" id="ok">이름 지어 주기</button></div>`;
+  document.body.appendChild(m); fanfare(); speak(`${c.name} had a baby kitten! What is the baby's name?`);
+  $('#ok',m).onclick=()=>{ c.baby.name=$('#bn',m).value.trim()||'Bori'; save(); m.remove(); babyRoom(); };
+  return true;
+}
+function babyNeed(){
+  const b=S.cat.baby; if(!b) return null;
+  if(b.wet) return {k:'diaper', en:'Waaah! My diaper is wet!', ko:'기저귀가 젖었어요! 갈아 주세요!'};
+  if(b.milk<50) return {k:'milk', en:'I am hungry! Milk, please!', ko:'배고파요! 우유 주세요!'};
+  if(b.sleep<35) return {k:'sleep', en:'I am sleepy... Yawn!', ko:'졸려요… 재워 주세요.'};
+  if(Date.now()-b.teethAt>20*36e5) return {k:'teeth', en:'Time to brush my tiny teeth!', ko:'치카치카 해 주세요!'};
+  if(b.joy<50) return {k:'play', en:'Play with me!', ko:'같이 놀아 주세요!'};
+  if(b.snackDay!==dayNum()) return {k:'snack', en:'Can I have a little snack?', ko:'아기 간식 먹고 싶어요!'};
+  if(b.walkDay!==dayNum()) return {k:'stroller', en:'Let\'s go out in the stroller!', ko:'유모차 타고 나가고 싶어요!'};
+  return null;
+}
+function grow(k,pts){
+  const c=S.cat, b=c.baby; if(!b) return;
+  if(b.gDay!==dayNum()){ b.gDay=dayNum(); b.gToday=0; }
+  const add=Math.max(0,Math.min(pts,B_DAYCAP-b.gToday)); b.gToday+=add; b.g=Math.min(100,b.g+add); save();
+  if(add) setTimeout(()=>toast(`${b.name} 쑥쑥! 성장 +${add} (${Math.round(b.g)}%)`),600);
+  else setTimeout(()=>toast('오늘은 충분히 컸어요! 내일 또 쑥쑥 클 거예요 🌙'),600);
+  if(b.g>=100) setTimeout(grownUp,2200);
+}
+function grownUp(){
+  const c=S.cat, b=c.baby; if(!b||b.g<100) return;
+  c.kids=c.kids||[]; c.kids.push({name:b.name, fur:b.fur, day:dayNum()}); c.baby=null; c.nextBabyDay=dayNum()+2; S.coins+=15; save();
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="sheet" style="align-items:center;text-align:center"><h2 style="font-family:var(--display);margin:0">🏆 ${esc(b.name)}가 큰 고양이가 됐어요! 🏆</h2>
+    ${catSVG({size:190,mood:'happy',cat:{wear:{},fur:b.fur,sick:false}})}
+    <div style="font-size:20px">정말 잘 키웠어요! 코인 15개 선물 🪙 ${esc(b.name)}는 이제 방에서 엄마랑 같이 살아요.<br>이틀 뒤에 새 아기 고양이가 태어날지도 몰라요!</div>
+    <button class="big-btn green" id="ok">와아!</button></div>`;
+  document.body.appendChild(m); fanfare(); saveSnd(); speak(`${b.name} is a big cat now! You did a great job!`);
+  $('#ok',m).onclick=()=>{ m.remove(); catRoom({quiet:true}); };
+}
+function bNeedShop(msg,en,tab){ speak(en); toast(msg); setTimeout(()=>shop(tab||'baby'),700); }
+function bAct(k){
+  const c=S.cat, b=c.baby; if(!b) return; babyTick(); const n=babyNeed(), want=n&&n.k===k; const R=()=>babyRoom({quiet:true});
+  if(k==='milk'){ if(b.milk>=90){ speak("I'm full!"); toast('배불러요!'); return; }
+    if((c.inv.bmilk||0)<1) return bNeedShop('아기 우유가 없어요. 상점에서 사요! 🍼','We need baby milk!');
+    c.inv.bmilk--; b.milk=Math.min(100,b.milk+40); b.joy=Math.min(100,b.joy+3); save(); R(); hearts(4,'🍼'); speak('Gulp, gulp! Yummy milk!'); grow(k,2);
+    if(!b.wet && Math.random()<.5) setTimeout(()=>{ b.wet=true; save(); if(view==='baby'){ R(); speak('Oops! My diaper is wet!'); } },2500); return; }
+  if(k==='diaper'){ if(!b.wet){ toast('기저귀가 아직 뽀송뽀송해요!'); return; }
+    if((c.inv.diaper||0)<1) return bNeedShop('기저귀가 없어요. 상점에서 사요! 🧷','We need diapers!');
+    c.inv.diaper--; b.wet=false; b.dryAt=Date.now(); b.joy=Math.min(100,b.joy+3); save(); R(); hearts(4,rnd(['✨','🧷','💗'])); speak('Fresh and dry! Thank you!'); grow(k,2); return; }
+  if(k==='snack'){ if(b.snackDay===dayNum()){ toast('오늘 간식은 벌써 먹었어요!'); return; }
+    if(!has('bib')) return bNeedShop('간식 먹을 땐 턱받이가 필요해요! 옷이 더러워지지 않게요.','I need a bib to eat my snack!');
+    if((c.inv.bsnack||0)<1) return bNeedShop('아기 간식이 없어요. 상점에서 사요! 🍮','We need a baby snack!');
+    c.inv.bsnack--; b.snackDay=dayNum(); b.milk=Math.min(100,b.milk+10); b.joy=Math.min(100,b.joy+10); save(); R(); hearts(5,'🍮'); speak('Yummy pudding! Thank you!'); grow(k,2); return; }
+  if(k==='play'){ if(!has('rattle')) return bNeedShop('딸랑이가 있으면 같이 놀 수 있어요! 🪇','I want a rattle to play with!');
+    if(b.joy>=90){ toast('지금 아주 신나요! 조금 있다 또 놀아요.'); return; }
+    b.joy=Math.min(100,b.joy+30); b.sleep=Math.max(0,b.sleep-5); save(); R(); tone([[880,.08],[1175,.08],[880,.08],[1175,.12]]);
+    let i=0; const iv=setInterval(()=>{ hearts(2,rnd(['🪇','🎶','💗'])); if(++i>=4) clearInterval(iv); },300); speak('Shake, shake! Ding ding! This is fun!'); grow(k,want?2:1); return; }
+  if(k==='teeth'){ if(!has('bbrush')) return bNeedShop('아기 칫솔이 없어요. 상점에서 사요! 🪥','We need a baby toothbrush!');
+    if(Date.now()-b.teethAt<20*36e5){ toast('오늘은 벌써 치카했어요! ✨'); return; }
+    if((c.inv.paste||0)<1) return bNeedShop('치약이 없어요. 먹이·돌봄 칸에서 사요!','We need toothpaste!','care');
+    c.inv.paste--; b.teethAt=Date.now(); save(); R(); let i=0; const iv=setInterval(()=>{ hearts(2,rnd(['🪥','🫧','✨'])); if(++i>=4) clearInterval(iv); },300); speak('Chika chika! Brush brush! Tiny shiny teeth!'); grow(k,2); return; }
+  if(k==='sleep'){ if(b.sleep>=70){ speak("I'm not sleepy!"); toast('아직 안 졸려요!'); return; }
+    b.sleep=100; save(); const r=$('#room'); if(r) r.classList.add('night'); speak('Rock-a-bye baby... Good night!'); tone(SONGS[1].n);
+    let i=0; const iv=setInterval(()=>{ hearts(2,rnd(['💤','🌙','⭐'])); if(++i>=6) clearInterval(iv); },400);
+    setTimeout(()=>{ R(); speak('I had a good nap!'); },3200); grow(k,2); return; }
+  if(k==='stroller'){ if(!has('stroller')) return bNeedShop('유모차가 있으면 같이 나갈 수 있어요!','I want to ride in a stroller!');
+    if(b.walkDay===dayNum()){ toast('오늘은 유모차 산책했어요! 내일 또 가요'); return; }
+    b.walkDay=dayNum(); b.joy=Math.min(100,b.joy+20); b.sleep=Math.min(100,b.sleep+10); save();
+    const m=document.createElement('div'); m.className='modal'; const P0=PLACES[0];
+    m.innerHTML=`<div class="walkscene" style="background:${P0.bg}">${P0.th.map((t,i)=>`<span class="wth" style="left:${15+i*30}%">${t}</span>`).join('')}
+      <div class="walker" style="display:flex;align-items:flex-end;gap:0">${catSVG({size:130,mood:'happy'})}<div style="position:relative;font-size:110px;line-height:1">🛒<div style="position:absolute;left:18%;top:-30%">${catSVG({size:60,mood:'happy',cat:babyCat(b)})}</div></div></div>
+      <div class="wtitle">🌳 유모차 산책 · Stroller walk</div></div>`;
+    document.body.appendChild(m); speak('Let\'s go for a stroller walk! Look at the birds and flowers!');
+    setTimeout(()=>{ m.remove(); R(); hearts(5,'🌼'); speak('That was fun!'); grow(k,3); },4200); return; }
+}
+function babyRoom(o){
+  o=o||{}; view='baby'; tickCat(); const c=S.cat, b=c.baby;
+  if(!b){ return catRoom(); }
+  babyTick(); save();
+  const n=babyNeed(), md=n||{en:'I love you, Mommy and you!',ko:'사랑해요! 냥냥!'}, st=babyStage(b.g);
+  const bar=(icon,v,label)=>`<div class="stat"><span style="font-size:26px">${icon}</span><div class="b"><i class="${v<30?'low':''}" style="width:${Math.round(v)}%"></i></div><span>${label}</span></div>`;
+  const hot=k=>n&&n.k===k?'hot':'';
+  const bsize=Math.round(Math.min(220,Math.max(120,innerWidth*.12))*(0.55+b.g/100*0.5));
+  app.innerHTML=`<div class="screen">${topbar()}
+    <div class="catroom">
+      <div class="room" id="room" style="background:linear-gradient(#e9f3ff 0 62%,#f3dcc0 62% 100%)">
+        <div class="win"></div>
+        <div class="momside">${catSVG({size:120,mood:'happy'})}</div>
+        ${has('stroller')?'<div class="bstroll">🛒</div>':''}${has('rattle')?'<div class="brattle">🪇</div>':''}
+        ${b.wet?'<span class="poop" style="left:62%;bottom:10%">💦</span>':''}
+        <div class="bubble"><button class="sm" data-say="${esc(md.en)}">🔊</button><div>${esc(md.en)}<small>${esc(md.ko)}</small></div></div>
+        <div class="stagecat" id="scat" style="width:auto">${catSVG({size:bsize,mood:b.sleep<35?'sleepy':(b.joy>70?'happy':'normal'),cat:babyCat(b)})}</div>
+      </div>
+      <div class="catside">
+        <h2>🍼 ${esc(b.name)} <small style="font-size:16px">${st.ko}</small></h2>
+        <div class="growbar"><span>🌱</span><div class="b"><i style="width:${Math.round(b.g)}%"></i></div><b>${Math.round(b.g)}%</b><span>🐈</span></div>
+        <small style="margin-top:-6px">돌봐 줄 때마다 쑥쑥 자라요 (하루 최대 ${B_DAYCAP}, 오늘 ${b.gDay===dayNum()?b.gToday:0}) · 100%가 되면 큰 고양이!</small>
+        ${bar('🍼',b.milk,'우유')}${bar('💗',b.joy,'기분')}${bar('😴',b.sleep,'잠')}
+        <div class="acts">
+          <button class="act ${hot('milk')}" data-b="milk"><span class="i">🍼</span>우유 주기<small>아기 우유 ${c.inv.bmilk||0}개</small></button>
+          <button class="act ${hot('diaper')}" data-b="diaper"><span class="i">🧷</span>기저귀 갈기<small>기저귀 ${c.inv.diaper||0}장</small></button>
+          <button class="act ${hot('snack')}" data-b="snack"><span class="i">🍮</span>아기 간식<small>${has('bib')?`간식 ${c.inv.bsnack||0}개`:'턱받이 필요'}</small></button>
+          <button class="act ${hot('play')}" data-b="play"><span class="i">🪇</span>딸랑이 놀이<small>${has('rattle')?'딸랑딸랑':'딸랑이 필요'}</small></button>
+          <button class="act ${hot('teeth')}" data-b="teeth"><span class="i">🪥</span>치카치카<small>${has('bbrush')?`치약 ${c.inv.paste||0}번`:'아기 칫솔 필요'}</small></button>
+          <button class="act ${hot('sleep')}" data-b="sleep"><span class="i">😴</span>재우기<small>토닥토닥</small></button>
+          <button class="act ${hot('stroller')}" data-b="stroller"><span class="i">🛒</span>유모차 산책<small>${has('stroller')?'하루 한 번':'유모차 필요'}</small></button>
+        </div>
+        <div class="row" style="gap:8px"><button class="big-btn yellow" id="bshop" style="flex:1">🛍️ 아기용품</button><button class="big-btn blue" id="tomom" style="flex:1">🐱 엄마 ${esc(c.name)}</button></div>
+      </div>
+    </div></div>`;
+  bindTop(); bindSay();
+  $$('[data-b]').forEach(x=>x.onclick=()=>bAct(x.dataset.b));
+  $('#bshop').onclick=()=>shop('baby'); $('#tomom').onclick=()=>catRoom();
+  if(!o.quiet) setTimeout(()=>speak(md.en),300);
+}
+
 function pickCard(){
   const ids=Object.keys(S.cards).filter(id=>BYID[id]);
   if(!ids.length){ toast('아직 카드가 없어요. 오늘의 탐험에서 카드를 모아요!'); speak('Find cards on today\'s adventure first!'); return; }
@@ -1702,7 +1858,7 @@ function shop(tab){
     </div></div>`;
   bindTop(); bindSay();
   $$('.tab').forEach(b=>b.onclick=()=>shop(b.dataset.t));
-  $('#back').onclick=()=>catRoom();
+  $('#back').onclick=()=>(tab==='baby'&&S.cat.baby)?babyRoom():catRoom();
   $$('[data-buy]').forEach(b=>b.onclick=()=>{ const x=SHOPBY[b.dataset.buy]; if(S.coins<x.price) return;
     S.coins-=x.price; if(x.inv) c.inv[x.inv]=(c.inv[x.inv]||0)+x.n; else { c.owned.push(x.id); if(x.slot) c.wear[x.slot]=x.id; if(x.id==='musicbox'&&!c.songs.length) c.songs=['twinkle']; }
     save(); coinSnd(); speak(`You bought ${x.en}!`); toast(`${x.ko} 샀어요! 🛍️`);
@@ -1765,7 +1921,7 @@ function showReport(){
     $('#rsy').onclick=()=>{ S=fresh(); save(); toast('기록을 지웠어요.'); home(); }; $('#rsn').onclick=()=>{$('#extra').innerHTML='';}; };
 }
 
-if(location.protocol==='file:') window.__t={cur:()=>cur,S:()=>S,startStage,catRoom,cardBook,save,planView,shop};
+if(location.protocol==='file:') window.__t={cur:()=>cur,S:()=>S,startStage,catRoom,cardBook,save,planView,shop,babyRoom};
 home();
 setInterval(()=>{ if(view==='cat'){ const old=S.cat.food; tickCat(); } else tickCat(); }, 60000);
 })();
