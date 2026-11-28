@@ -337,6 +337,7 @@ button:disabled{cursor:default}
 .kidcat{position:absolute;bottom:4%;display:flex;flex-direction:column;align-items:center;z-index:1}.kidcat small{font-weight:800;color:#6b4b2a}
 .babyin{position:absolute;left:30%;bottom:5%;background:none;border:0;padding:0;z-index:3;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
+.babybars{display:grid;gap:4px;padding:6px 10px;border-radius:14px;background:#f1f7ff;font-size:14px}.babybars .stat{grid-template-columns:30px 1fr 44px;gap:6px}.babybars .stat span:first-child{font-size:20px!important}.babybars .stat .b{height:12px}
 .babycard{background:#e8f4ff;box-shadow:0 0 0 3px #7cc0ff}.babycard.done{background:#f1f7ff;box-shadow:none}
 .room.night{filter:brightness(.55) saturate(.8);transition:filter .8s}
 .walkscene{position:relative;width:min(900px,96vw);height:min(460px,70vh);border-radius:28px;overflow:hidden}
@@ -2216,7 +2217,7 @@ function catRoom(o){
         ${bar('🍗',c.food,'밥')}${bar('🛁',Math.max(0,(c.clean==null?80:c.clean)-c.poops*15),'깨끗')}${bar('💗',c.joy,'기분')}${bar('😴',c.energy,'잠')}
         ${c.sick?'<div class="hint">🤧 감기에 걸렸어요. 감기약을 먹이면 금방 나아요.</div>':''}
         ${wi?`<button class="wishcard" id="wish"><span class="wi">${wi.i}</span><span><b>💭 ${esc(c.name)}의 소원</b><br>${esc(wi.ko)} <small>🪙 ${wi.price}</small></span></button>`:`<div class="wishcard done"><span class="wi">💖</span><span>소원을 들어줬어요! 조금 있으면 새 소원이 생겨요.</span></div>`}
-        ${c.baby?`<button class="wishcard babycard ${bn?'':'done'}" id="tobaby"><span class="wi">🍼</span><span><b>아기 ${esc(c.baby.name)} 돌보기</b> · 성장 ${Math.round(c.baby.g)}%<br>${bn?esc(bn.ko):'잘 지내고 있어요 💗'}</span></button>`:''}
+        ${c.baby?`<button class="wishcard babycard ${bn?'':'done'}" id="tobaby"><span class="wi">🍼</span><span><b>아기 ${esc(c.baby.name)} 돌보기</b> · 성장 ${Math.round(c.baby.g)}%<br>${bn?esc(bn.ko):'잘 지내고 있어요 💗'}</span></button><div class="babybars">${babyBars(c.baby,bar)}</div>`:''}
         <div class="acts">
           <button class="act ${c.food<50?'hot':''}" id="feed" data-k="food"><span class="i">🥫</span>밥 주기<small>밥 ${c.inv.food}개</small></button>
           <button class="act ${needOf('snack')?'hot':''}" id="snack"><span class="i">${needOf('snack')?SHOPBY[crave().id].i:'🍪'}</span>간식 주기<small>${needOf('snack')?'오늘 먹고 싶은 간식!':'간식 고르기'}</small></button>
@@ -2501,6 +2502,10 @@ function babyTick(){
   if(!b.wet && now-(b.dryAt||now)>3*36e5) b.wet=true;
   if(b.teethAt==null) b.teethAt=now;
 }
+function babyBars(b,bar){
+  const now=Date.now(), dry=b.wet?0:Math.max(5,100-(now-(b.dryAt||now))/(3*36e5)*100), th=Math.max(0,100-(now-(b.teethAt||now))/(20*36e5)*100);
+  return bar('🍼',b.milk,'우유')+bar('🧷',dry,'뽀송')+bar('🪥',th,'치카')+bar('💗',b.joy,'기분')+bar('😴',b.sleep,'잠');
+}
 function maybeBirth(){
   const c=S.cat; if(!c.named||c.baby||c.born==null||dayNum()-c.born<3) return false;
   if(c.nextBabyDay!=null && dayNum()<c.nextBabyDay) return false;
@@ -2605,7 +2610,7 @@ function babyRoom(o){
         <h2>🍼 ${esc(b.name)} <small style="font-size:16px">${st.ko}</small></h2>
         <div class="growbar"><span>🌱</span><div class="b"><i style="width:${Math.round(b.g)}%"></i></div><b>${Math.round(b.g)}%</b><span>🐈</span></div>
         <small style="margin-top:-6px">돌봐 줄 때마다 쑥쑥 자라요 (하루 최대 ${B_DAYCAP}, 오늘 ${b.gDay===dayNum()?b.gToday:0}) · 100%가 되면 큰 고양이!</small>
-        ${bar('🍼',b.milk,'우유')}${bar('💗',b.joy,'기분')}${bar('😴',b.sleep,'잠')}
+        ${babyBars(b,bar)}
         <div class="acts">
           <button class="act ${hot('milk')}" data-b="milk"><span class="i">🍼</span>우유 주기<small>아기 우유 ${c.inv.bmilk||0}개</small></button>
           <button class="act ${hot('diaper')}" data-b="diaper"><span class="i">🧷</span>기저귀 갈기<small>기저귀 ${c.inv.diaper||0}장</small></button>
