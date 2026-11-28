@@ -338,6 +338,7 @@ button:disabled{cursor:default}
 .babyin{position:absolute;left:30%;bottom:5%;background:none;border:0;padding:0;z-index:3;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .babybars{display:grid;gap:4px;padding:6px 10px;border-radius:14px;background:#f1f7ff;font-size:14px}.babybars .stat{grid-template-columns:30px 1fr 44px;gap:6px}.babybars .stat span:first-child{font-size:20px!important}.babybars .stat .b{height:12px}
+.whogrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.whob{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:20px;border:3px solid #ffd27a;background:#fff8e6;font-size:20px;cursor:pointer}.whob.baby{border-color:#7cc0ff;background:#eef7ff}.whob small{font-size:15px;color:#667}
 .babycard{background:#e8f4ff;box-shadow:0 0 0 3px #7cc0ff}.babycard.done{background:#f1f7ff;box-shadow:none}
 .room.night{filter:brightness(.55) saturate(.8);transition:filter .8s}
 .walkscene{position:relative;width:min(900px,96vw);height:min(460px,70vh);border-radius:28px;overflow:hidden}
@@ -2238,7 +2239,7 @@ function catRoom(o){
       </div>
     </div></div>`;
   bindTop(); bindSay();
-  $('#feed').onclick=()=>feedCat('food'); if($('#tobaby')) $('#tobaby').onclick=()=>babyRoom(); if($('#babyin')) $('#babyin').onclick=()=>babyRoom(); $('#snack').onclick=snackPicker; $('#teeth').onclick=brushTeeth; $('#nails').onclick=trimNails; $('#sleep').onclick=sleepCat; $('#walk').onclick=goWalk; $('#vet').onclick=vetVisit; if($('#paws')) $('#paws').onclick=pawWipe; if($('#party')) $('#party').onclick=birthdayParty; $('#clean').onclick=()=>cleanPoop(); $('#bath').onclick=giveBath; $('#salon').onclick=salon; $$('[data-fu]').forEach(b=>b.onclick=()=>tapFurn(b.dataset.fu)); $('#med').onclick=giveMed; $('#play').onclick=pickCard; $('#shop').onclick=()=>shop();
+  $('#feed').onclick=()=>whoFeed('food'); if($('#tobaby')) $('#tobaby').onclick=()=>babyRoom(); if($('#babyin')) $('#babyin').onclick=()=>babyRoom(); $('#snack').onclick=()=>whoFeed('snack'); $('#teeth').onclick=brushTeeth; $('#nails').onclick=trimNails; $('#sleep').onclick=sleepCat; $('#walk').onclick=goWalk; $('#vet').onclick=vetVisit; if($('#paws')) $('#paws').onclick=pawWipe; if($('#party')) $('#party').onclick=birthdayParty; $('#clean').onclick=()=>cleanPoop(); $('#bath').onclick=giveBath; $('#salon').onclick=salon; $$('[data-fu]').forEach(b=>b.onclick=()=>tapFurn(b.dataset.fu)); $('#med').onclick=giveMed; $('#play').onclick=pickCard; $('#shop').onclick=()=>shop();
   const wb=$('#wish'); if(wb) wb.onclick=()=>{ const w=c.wish; speak(wi.en); if(w.k==='salon') salon(); else if(w.k==='item') shop(wi.tab); else if(c.inv[w.k]>0) giveSnack(w.k); else shop('snack'); };
   $$('[data-poop]').forEach(p=>p.onclick=()=>cleanPoop());
   if(o.play) setTimeout(()=>playCard(o.play),300);
@@ -2352,6 +2353,19 @@ function careNeed(){ const c=S.cat; careInit();
 function needOf(k){ const n=careNeed(); return n&&n.k===k; }
 function mkModal(html){ const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="sheet" style="align-items:center;text-align:center"><button class="close">✕</button>${html}</div>`; document.body.appendChild(m); m.querySelector('.close').onclick=()=>m.remove(); return m; }
 function needShop(msg,en,tab){ speak(en); toast(msg); setTimeout(()=>shop(tab),700); }
+/* with a baby around, always ask who gets the food so the mom doesn't eat the baby's meal */
+function whoFeed(kind){
+  const c=S.cat, b=c.baby, mom=()=>kind==='food'?feedCat('food'):snackPicker();
+  if(!b||!b.name) return mom();
+  speak('Who is hungry?');
+  const m=mkModal(`<h2 style="font-family:var(--display);margin:0;padding:0 44px;font-size:clamp(22px,5vw,30px)">${kind==='food'?'🥫 밥':'🍪 간식'} 누구에게 줄까요?</h2>
+    <div class="whogrid">
+      <button class="whob" id="wmom">${catSVG({size:120,mood:'happy'})}<b>엄마 ${esc(c.name)}</b><small>${kind==='food'?'고양이 밥':'고양이 간식'}</small></button>
+      <button class="whob baby" id="wbaby">${catSVG({size:90,mood:'happy',cat:babyCat(b)})}<b>아기 ${esc(b.name)}</b><small>${kind==='food'?'🍼 아기 우유':'🍮 아기 간식'}</small></button>
+    </div>`);
+  $('#wmom',m).onclick=()=>{ m.remove(); mom(); };
+  $('#wbaby',m).onclick=()=>{ m.remove(); babyRoom({quiet:true}); setTimeout(()=>bAct(kind==='food'?'milk':'snack'),250); };
+}
 function snackPicker(){
   const c=S.cat, cr=crave();
   const m=mkModal(`<h2 style="font-family:var(--display);margin:0">🍪 Snack Time 간식 주기</h2>
