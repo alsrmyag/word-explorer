@@ -432,8 +432,8 @@ const STAGES = [
   {n:3, icon:'✏️', en:'Fill the Blank', ko:'빈칸 채우기', coins:3, say:'Step three. Find the word that fits in the blank.'},
   {n:4, icon:'📖', en:'Story Time', ko:'이야기 퀴즈', coins:5, say:'Step four. Read the story, and answer the questions.'}
 ];
-/* priority days (book + SR words) have no story: step 4 shows the Korean meaning, pick the English word */
-const STAGE4P={n:4, icon:'🧠', en:'Word Check', ko:'한국어 뜻 → 영어 단어', coins:5, say:'Step four. Read the Korean meaning, and find the English word.'};
+/* priority days (book + SR words) have no story: step 4 shows the English meaning, pick the word (all English, worksheet style) */
+const STAGE4P={n:4, icon:'🧠', en:'Word Check', ko:'뜻 보고 단어 찾기', coins:5, say:'Step four. Read the meaning, and find the word.'};
 function STG(n){ return n===4&&S.today&&S.today.prio ? STAGE4P : STAGES[n-1]; }
 /* book "why?" questions (cause and effect, Elena's weak spot). Shown on step 4 of a priority day when the trigger word is in the path. */
 const BOOKQ=[
@@ -463,11 +463,11 @@ function makeWhyQ(b){
           <div class="prompt"><div class="txt"><b>${esc(b.q)}</b></div><button class="speak" data-say="${esc(b.q)}">🔊</button></div>`, say:b.t+' '+b.q, ans:b.a};
 }
 function makeKoQ(w){
-  let d=w.p1.map(x=>BYW[x]).filter(x=>x&&x!==w&&x.ko!==w.ko&&!close(w,x));
+  let d=w.p1.map(x=>BYW[x]).filter(x=>x&&x!==w&&x.ko!==w.ko&&x.def!==w.def&&!close(w,x));
   if(d.length<3) d=d.concat(shuffle(WORDS.filter(x=>x!==w&&x.island!==w.island&&!close(w,x)&&x.ko!==w.ko&&!d.includes(x))).slice(0,3-d.length));
   return {n:4, w, key:'k'+w.id, layout:'one',
     opts:shuffle([w].concat(d.slice(0,3))).map(x=>({label:x.word, ok:x===w, word:x.word, say:x.word})),
-    head:`<div class="prompt"><div class="txt" style="font-size:34px">${esc(w.ko)}</div></div>`, say:''};
+    ws:'Vocabulary', head:`<div class="prompt"><div class="txt">Which word means <b>"${esc(w.def)}"</b>?</div></div>`, say:'Which word means: '+w.def+'?'};
 }
 const CHEST_COINS = 6, MILESTONE = 10, MILESTONE_COINS = 5;
 const TIER = [{en:'Bronze',ko:'동'},{en:'Silver',ko:'은'},{en:'Gold',ko:'금'},{en:'Rainbow',ko:'무지개'}];
