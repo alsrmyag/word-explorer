@@ -183,7 +183,7 @@ button:disabled{cursor:default}
 @keyframes pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
 
 /* card book */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
 .tab{flex:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:600;font-size:20px;display:flex;align-items:center;gap:8px}
 .tab.on{background:#fff;color:var(--ink)}
 .bookhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#fff;font-family:var(--display);font-size:20px}
@@ -1202,6 +1202,7 @@ function cardModal(w){
 }
 
 /* ================= CAT ================= */
+const DIAPER='<svg viewBox="0 0 64 52" width="1.15em" height="1em" style="vertical-align:middle;overflow:visible"><path d="M4 8 H60 V18 C60 36 46 48 32 48 C18 48 4 36 4 18 Z" fill="#fff" stroke="#9fc3e6" stroke-width="3" stroke-linejoin="round"/><path d="M4 8 H60 V16 H4 Z" fill="#7cc0ff" stroke="#9fc3e6" stroke-width="3" stroke-linejoin="round"/><path d="M20 24 C20 36 26 44 32 44 C38 44 44 36 44 24" fill="none" stroke="#dbe8f5" stroke-width="3" stroke-linecap="round"/><rect x="1" y="17" width="10" height="7" rx="3" fill="#ffd27a"/><rect x="53" y="17" width="10" height="7" rx="3" fill="#ffd27a"/><path d="M32 34 c-3-4-8-1-5 3 l5 4 l5-4 c3-4-2-7-5-3z" fill="#ff8fb1"/></svg>';
 const SHOP=[
   {id:'food', cat:'care', i:'🥫', en:'Cat Food', ko:'고양이 밥', price:2, inv:'food', n:1},
   {id:'fish', cat:'snack', i:'🐟', en:'Fish Treat', ko:'생선 간식', price:3, inv:'fish', n:1},
@@ -1222,7 +1223,7 @@ const SHOP=[
   {id:'cheese', cat:'snack', i:'🧀', en:'Cheese', ko:'치즈', price:2, inv:'cheese', n:1},
   {id:'shrimp', cat:'snack', i:'🍤', en:'Shrimp', ko:'새우', price:3, inv:'shrimp', n:1},
   {id:'bmilk', cat:'baby', i:'🍼', en:'Baby Milk x2', ko:'아기 우유 2개', price:2, inv:'bmilk', n:2},
-  {id:'diaper', cat:'baby', i:'🧷', en:'Diapers x3', ko:'기저귀 3장', price:3, inv:'diaper', n:3},
+  {id:'diaper', cat:'baby', i:DIAPER, en:'Diapers x3', ko:'기저귀 3장', price:3, inv:'diaper', n:3},
   {id:'bsnack', cat:'baby', i:'🍮', en:'Baby Pudding', ko:'아기 간식 (푸딩)', price:2, inv:'bsnack', n:1},
   {id:'bib', cat:'baby', i:'🩷', en:'Bib', ko:'턱받이', price:5, tool:1},
   {id:'rattle', cat:'baby', i:'🪇', en:'Rattle', ko:'딸랑이', price:6, tool:1},
@@ -1408,7 +1409,7 @@ function catRoom(o){
       </div>
       <div class="catside">
         <h2>🐱 ${esc(c.name)}</h2>
-        ${bar('🍗',c.food,'밥')}${bar('🛁',Math.max(0,(c.clean==null?80:c.clean)-c.poops*15),'깨끗')}${bar('💗',c.joy,'기분')}${bar('😴',c.energy,'잠')}
+        ${bar('🍗',c.food,'밥')}${bar('🛁',Math.max(0,(c.clean==null?80:c.clean)-c.poops*15),'깨끗')}${bar('💗',c.joy,'기분')}${bar('😴',c.energy,'잠')}${bar('🪥',teethPct(c.teethAt),'치카')}
         ${c.sick?'<div class="hint">🤧 감기에 걸렸어요. 감기약을 먹이면 금방 나아요.</div>':''}
         ${wi?`<button class="wishcard" id="wish"><span class="wi">${wi.i}</span><span><b>💭 ${esc(c.name)}의 소원</b><br>${esc(wi.ko)} <small>🪙 ${wi.price}</small></span></button>`:`<div class="wishcard done"><span class="wi">💖</span><span>소원을 들어줬어요! 조금 있으면 새 소원이 생겨요.</span></div>`}
         ${c.baby?`<button class="wishcard babycard ${bn?'':'done'}" id="tobaby"><span class="wi">🍼</span><span><b>아기 ${esc(c.baby.name)} 돌보기</b> · 성장 ${Math.round(c.baby.g)}%<br>${bn?esc(bn.ko):'잘 지내고 있어요 💗'}</span></button><div class="babybars">${babyBars(c.baby,bar)}</div>`:''}
@@ -1525,7 +1526,10 @@ function rainy(){ const d=dayNum(); return ((d*9301+49297)%233280)/233280<.3; }
 function careInit(){ const c=S.cat; c.inv=c.inv||{}; SHOP.forEach(x=>{ if(x.inv&&c.inv[x.inv]==null) c.inv[x.inv]=0; });
   if(c.energy==null) c.energy=80; if(c.teethAt==null) c.teethAt=Date.now(); if(c.nailDay==null) c.nailDay=dayNum(); c.songs=c.songs||[]; }
 function crave(){ const c=S.cat, d=dayNum(); if(!c.crave||c.crave.day!==d){ c.crave={day:d,id:rnd(SNACKS.filter(x=>x!=='milk')),done:false}; save(); } return c.crave; }
-const needTeeth=()=>Date.now()-S.cat.teethAt>20*36e5;
+/* teeth: bar empties over 16h, asks at 12h (bar red), can brush again after 6h (morning + evening) */
+const T_NEED=12*36e5, T_OK=6*36e5, T_BAR=16*36e5;
+const teethPct=at=>Math.max(0,100-(Date.now()-(at||Date.now()))/T_BAR*100);
+const needTeeth=()=>Date.now()-S.cat.teethAt>T_NEED;
 const needNails=()=>dayNum()-S.cat.nailDay>=4;
 function bdayInfo(){ const c=S.cat; if(c.born==null) return null;
   const dom=new Date(c.born*864e5).getUTCDate(), now=new Date(), today=dayNum();
@@ -1581,7 +1585,7 @@ function giveSnack(k){
 function brushTeeth(){
   const c=S.cat;
   if(!has('brush')) return needShop('칫솔이 없어요. 상점에서 사요! 🪥','We need a toothbrush. Let\'s go to the shop!','care');
-  if(!needTeeth()){ speak('My teeth are already clean!'); toast('벌써 닦았어요! 반짝반짝 ✨'); return; }
+  if(Date.now()-c.teethAt<T_OK){ speak('My teeth are already clean!'); toast('벌써 닦았어요! 반짝반짝 ✨'); return; }
   if((c.inv.paste||0)<1) return needShop('치약이 없어요. 상점에서 사요!','We need toothpaste. Let\'s go to the shop!','care');
   c.inv.paste--; c.teethAt=Date.now(); c.joy=Math.min(100,c.joy+2); save(); refreshCat();
   speak('Brush, brush, brush! Up and down! My teeth are shiny!');
@@ -1710,8 +1714,8 @@ function babyTick(){
   if(b.teethAt==null) b.teethAt=now;
 }
 function babyBars(b,bar){
-  const now=Date.now(), dry=b.wet?0:Math.max(5,100-(now-(b.dryAt||now))/(3*36e5)*100), th=Math.max(0,100-(now-(b.teethAt||now))/(20*36e5)*100);
-  return bar('🍼',b.milk,'우유')+bar('🧷',dry,'뽀송')+bar('🪥',th,'치카')+bar('💗',b.joy,'기분')+bar('😴',b.sleep,'잠');
+  const now=Date.now(), dry=b.wet?0:Math.max(5,100-(now-(b.dryAt||now))/(3*36e5)*100), th=teethPct(b.teethAt);
+  return bar('🍼',b.milk,'우유')+bar(DIAPER,dry,'뽀송')+bar('🪥',th,'치카')+bar('💗',b.joy,'기분')+bar('😴',b.sleep,'잠');
 }
 function maybeBirth(){
   const c=S.cat; if(!c.named||c.baby||c.born==null||dayNum()-c.born<3) return false;
@@ -1734,7 +1738,7 @@ function babyNeed(){
   if(b.wet) return {k:'diaper', en:'Waaah! My diaper is wet!', ko:'기저귀가 젖었어요! 갈아 주세요!'};
   if(b.milk<50) return {k:'milk', en:'I am hungry! Milk, please!', ko:'배고파요! 우유 주세요!'};
   if(b.sleep<35) return {k:'sleep', en:'I am sleepy... Yawn!', ko:'졸려요… 재워 주세요.'};
-  if(Date.now()-b.teethAt>20*36e5) return {k:'teeth', en:'Time to brush my tiny teeth!', ko:'치카치카 해 주세요!'};
+  if(Date.now()-b.teethAt>T_NEED) return {k:'teeth', en:'Time to brush my tiny teeth!', ko:'치카치카 해 주세요!'};
   if(b.joy<50) return {k:'play', en:'Play with me!', ko:'같이 놀아 주세요!'};
   if(b.snackDay!==dayNum()) return {k:'snack', en:'Can I have a little snack?', ko:'아기 간식 먹고 싶어요!'};
   if(b.walkDay!==dayNum()) return {k:'stroller', en:'Let\'s go out in the stroller!', ko:'유모차 타고 나가고 싶어요!'};
@@ -1767,8 +1771,8 @@ function bAct(k){
     c.inv.bmilk--; b.milk=Math.min(100,b.milk+40); b.joy=Math.min(100,b.joy+3); save(); R(); hearts(4,'🍼'); speak('Gulp, gulp! Yummy milk!'); grow(k,2);
     if(!b.wet && Math.random()<.5) setTimeout(()=>{ b.wet=true; save(); if(view==='baby'){ R(); speak('Oops! My diaper is wet!'); } },2500); return; }
   if(k==='diaper'){ if(!b.wet){ toast('기저귀가 아직 뽀송뽀송해요!'); return; }
-    if((c.inv.diaper||0)<1) return bNeedShop('기저귀가 없어요. 상점에서 사요! 🧷','We need diapers!');
-    c.inv.diaper--; b.wet=false; b.dryAt=Date.now(); b.joy=Math.min(100,b.joy+3); save(); R(); hearts(4,rnd(['✨','🧷','💗'])); speak('Fresh and dry! Thank you!'); grow(k,2); return; }
+    if((c.inv.diaper||0)<1) return bNeedShop('기저귀가 없어요. 상점에서 사요! 🛍️','We need diapers!');
+    c.inv.diaper--; b.wet=false; b.dryAt=Date.now(); b.joy=Math.min(100,b.joy+3); save(); R(); hearts(4,rnd(['✨','🫧','💗'])); speak('Fresh and dry! Thank you!'); grow(k,2); return; }
   if(k==='snack'){ if(b.snackDay===dayNum()){ toast('오늘 간식은 벌써 먹었어요!'); return; }
     if(!has('bib')) return bNeedShop('간식 먹을 땐 턱받이가 필요해요! 옷이 더러워지지 않게요.','I need a bib to eat my snack!');
     if((c.inv.bsnack||0)<1) return bNeedShop('아기 간식이 없어요. 상점에서 사요! 🍮','We need a baby snack!');
@@ -1778,7 +1782,7 @@ function bAct(k){
     b.joy=Math.min(100,b.joy+30); b.sleep=Math.max(0,b.sleep-5); save(); R(); tone([[880,.08],[1175,.08],[880,.08],[1175,.12]]);
     let i=0; const iv=setInterval(()=>{ hearts(2,rnd(['🪇','🎶','💗'])); if(++i>=4) clearInterval(iv); },300); speak('Shake, shake! Ding ding! This is fun!'); grow(k,want?2:1); return; }
   if(k==='teeth'){ if(!has('bbrush')) return bNeedShop('아기 칫솔이 없어요. 상점에서 사요! 🪥','We need a baby toothbrush!');
-    if(Date.now()-b.teethAt<20*36e5){ toast('오늘은 벌써 치카했어요! ✨'); return; }
+    if(Date.now()-b.teethAt<T_OK){ toast('조금 전에 치카했어요! 반짝반짝 ✨'); return; }
     if((c.inv.paste||0)<1) return bNeedShop('치약이 없어요. 먹이·돌봄 칸에서 사요!','We need toothpaste!','care');
     c.inv.paste--; b.teethAt=Date.now(); save(); R(); let i=0; const iv=setInterval(()=>{ hearts(2,rnd(['🪥','🫧','✨'])); if(++i>=4) clearInterval(iv); },300); speak('Chika chika! Brush brush! Tiny shiny teeth!'); grow(k,2); return; }
   if(k==='sleep'){ if(b.sleep>=70){ speak("I'm not sleepy!"); toast('아직 안 졸려요!'); return; }
@@ -1820,7 +1824,7 @@ function babyRoom(o){
         ${babyBars(b,bar)}
         <div class="acts">
           <button class="act ${hot('milk')}" data-b="milk"><span class="i">🍼</span>우유 주기<small>아기 우유 ${c.inv.bmilk||0}개</small></button>
-          <button class="act ${hot('diaper')}" data-b="diaper"><span class="i">🧷</span>기저귀 갈기<small>기저귀 ${c.inv.diaper||0}장</small></button>
+          <button class="act ${hot('diaper')}" data-b="diaper"><span class="i">${DIAPER}</span>기저귀 갈기<small>기저귀 ${c.inv.diaper||0}장</small></button>
           <button class="act ${hot('snack')}" data-b="snack"><span class="i">🍮</span>아기 간식<small>${has('bib')?`간식 ${c.inv.bsnack||0}개`:'턱받이 필요'}</small></button>
           <button class="act ${hot('play')}" data-b="play"><span class="i">🪇</span>딸랑이 놀이<small>${has('rattle')?'딸랑딸랑':'딸랑이 필요'}</small></button>
           <button class="act ${hot('teeth')}" data-b="teeth"><span class="i">🪥</span>치카치카<small>${has('bbrush')?`치약 ${c.inv.paste||0}번`:'아기 칫솔 필요'}</small></button>
@@ -1859,7 +1863,7 @@ function playCard(id){
 }
 function shop(tab){
   view='shop'; tab=tab||'care'; const c=S.cat;
-  const items=SHOP.filter(x=>x.cat===tab);
+  const items=SHOP.filter(x=>x.cat===tab||(tab==='care'&&c.baby&&['bmilk','diaper','bsnack'].includes(x.id)));
   const card=x=>{
     let btn;
     if(x.inv){ btn=`<button class="buy" data-buy="${x.id}" ${S.coins<x.price?'disabled':''}>🪙 ${x.price} 사기</button><small>가지고 있음: ${c.inv[x.inv]}</small>`; }
