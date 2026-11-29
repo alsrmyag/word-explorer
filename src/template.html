@@ -438,6 +438,11 @@ const STAGE4P={n:4, icon:'🧠', en:'Word Check', ko:'뜻 보고 단어 찾기',
 function STG(n){ return n===4&&S.today&&S.today.prio ? STAGE4P : STAGES[n-1]; }
 /* book "why?" questions (cause and effect, Elena's weak spot). Shown on step 4 of a priority day when the trigger word is in the path. */
 const BOOKQ=[
+  {w:'balance', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'Maya walked along a chalk line without falling and kept her balance.', q:'What did she keep?', a:'her body steady', x:['her pockets full', 'her voice loud', 'her shoes dry']},
+  {w:'share', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'Joon gave his sister half of his sandwich because he wanted to share.', q:'What did Joon do?', a:'let someone have a part', x:['threw the food away', 'kept all the food', 'hid the sandwich']},
+  {w:'flicker', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'During the storm, the hallway light began to flicker on and off.', q:'What did the light do?', a:'flash unsteadily', x:['stay bright all day', 'make a musical sound', 'change into a lamp']},
+  {w:'explore', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'With a flashlight and a map, Nia went to explore the hidden cave.', q:'What does "explore" mean?', a:'look around to learn', x:['stay at home', 'close the entrance', 'get ready for bed']},
+  {w:'exhausted', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'After building a giant sandcastle all afternoon, Mina felt exhausted.', q:'How did Mina feel?', a:'very tired', x:['angry at the sand', 'ready to run a race', 'very hungry for candy']},
   {w:'antelope', t:'Forty-five antelope watch for danger. They run fast if a lion comes!', q:'Why do the antelope run fast?', a:'Because a lion is coming.', x:['Because they are hungry.','Because they want to swim.','Because it is raining.']},
   {w:'cool off', t:'Ten hippos cool off in the water.', q:'Why do the hippos go in the water?', a:'To cool off because they are hot.', x:['To look for a lion.','To eat leaves from tall trees.','To build a nest.']},
   {w:'migrate', t:'Twenty wildebeests walk across the plains. They migrate to find food.', q:'Why do the wildebeests migrate?', a:'To find food.', x:['To play with the lions.','To cool off in the snow.','To sleep in a tree.']},
@@ -459,8 +464,8 @@ const BOOKQ=[
   {w:'look for', t:'Fifteen elephants herd together. They look for water.', q:'What are the elephants trying to find?', a:'Water.', x:['Lions.','Leaves.','Rocks.']}
 ];
 function makeWhyQ(b){
-  return {n:4, key:'y'+b.w, layout:'one', ws:'Why? 왜?', label:'책 속 이유 찾기', opts:shuffle([b.a].concat(b.x)).map(x=>({label:x, ok:x===b.a, say:x})),
-    head:`<div class="prompt"><div class="txt sent" style="font-size:24px">📖 ${esc(b.t)}</div><button class="speak" data-say="${esc(b.t)}">🔊</button></div>
+  return {n:4, key:'y'+b.w+(b.k||''), layout:'one', ws:b.ws||'Why? 왜?', label:b.label||'책 속 이유 찾기', opts:shuffle([b.a].concat(b.x)).map(x=>({label:x, ok:x===b.a, say:x})),
+    head:`<div class="prompt"><div class="txt sent" style="font-size:24px">${b.ws?esc(b.t).replace(esc(b.w),'<b>'+esc(b.w)+'</b>'):'📖 '+esc(b.t)}</div><button class="speak" data-say="${esc(b.t)}">🔊</button></div>
           <div class="prompt"><div class="txt"><b>${esc(b.q)}</b></div><button class="speak" data-say="${esc(b.q)}">🔊</button></div>`, say:b.t+' '+b.q, ans:b.a};
 }
 function makeKoQ(w){
@@ -479,7 +484,7 @@ const WORDS=[], BYID={}, BYW={};
 /* Only words whose picture shows the meaning itself. Every other word is asked as "read the word, pick the meaning". */
 /* bank words that also came up in Elena's books: put them in the next path first */
 /* first the bank words seen in books, then oz's SR Vocabulary List (Set 1-3) in list order */
-const PRIO=['approach','dodge','impatient','safety','threat','respect','doubt','shun','rival','partner','referee','polished','create','rough','risk','trouble','alone','wide','frown','roar','arrive','decide','explain','follow','search','improve','invent','explore','notice','prepare','refuse','remind','share','solve','surprise','travel','visit','waste','gather','compare','deliver','invite','route','escape','review','discover','smooth','narrow','write','assist','trembling','clean','silent','increase','slippery','repair','select','polite','squeezed','protect','ancient','exhausted','sort','reply','appear','delicate','fortunate','admire','brave','curious','avoid','delicious','disappear','loose','divide','contain','observe','celebrate','certain','patient','enormous','message','imagine','balance','fair','measure','hurry','belong','guide','danger','pay','entire','exchange','beg','assignment','legend','location','flicker','amend','gush','opponent','abandoned','recite','ancestor','glance','eager','delight','tender','fragile','brief','fold','carry','erase','pleasant','equal','unfair','slim','thin','worsen','clear','cowardly','fearless','bold','courageous','keen','unexpected','respond','wonder','worry','anger','joy','pain','respectful','courteous','roll'];
+const PRIO=['join','split','separate','plead','boast','accept','reject','decline','ignore','decrease','expand','mend','scatter','destroy','partial','collect','fade','catch','paint','juggle','drop','sharp','whistle','approach','dodge','impatient','safety','threat','respect','doubt','shun','rival','partner','referee','polished','create','rough','risk','trouble','alone','wide','frown','roar','arrive','decide','explain','follow','search','improve','invent','explore','notice','prepare','refuse','remind','share','solve','surprise','travel','visit','waste','gather','compare','deliver','invite','route','escape','review','discover','smooth','narrow','write','assist','trembling','clean','silent','increase','slippery','repair','select','polite','squeezed','protect','ancient','exhausted','sort','reply','appear','delicate','fortunate','admire','brave','curious','avoid','delicious','disappear','loose','divide','contain','observe','celebrate','certain','patient','enormous','message','imagine','balance','fair','measure','hurry','belong','guide','danger','pay','entire','exchange','beg','assignment','legend','location','flicker','amend','gush','opponent','abandoned','recite','ancestor','glance','eager','delight','tender','fragile','brief','fold','carry','erase','pleasant','equal','unfair','slim','thin','worsen','clear','cowardly','fearless','bold','courageous','keen','unexpected','respond','wonder','worry','anger','joy','pain','respectful','courteous','roll'];
 const PIC=new Set(['peek','cloudy','sunny','climb','map','fossil','throw','price','tool','experiment','pour','ticket','station','correct','loud','ghost','trophy','strong','smile','cry','gift','party','dance','surprised','quiet','sleepy','angry','silly','grow','seal','scarf','write','hippo','stop sign','playground']);
 function pic(w){ return w.pic?w.em:`<span class="kopic">${esc(w.ko)}</span>`; }
 (function(){
@@ -597,7 +602,8 @@ function prioWords(exclude){
    one day a priority path of 12 of them, the next day the normal lesson path. */
 /* words Elena missed on her SR worksheet (11-15): put in the very next path once, even if already collected */
 /* SR Set 2 worksheet (11-20): fragile first (missed on Star test) */
-const AGAIN=['trembling','brave','roar','tiny','danger','recess','fragile','sturdy','delicate','avoid','patient','recite','abandoned','admire','curious','gush','opponent','smooth','invent','measure','location','waste','message','celebrate','deliver','pay','decide']; /* roar: safari book 11-16 (lion meaning) */
+/* SR Set 3 (11-29): refuse/accept missed (circled all four) -> first */
+const AGAIN=['refuse','accept','trembling','brave','roar','tiny','danger','recess','fragile','sturdy','delicate','avoid','patient','recite','abandoned','admire','curious','gush','opponent','smooth','invent','measure','location','waste','message','celebrate','deliver','pay','decide']; /* roar: safari book 11-16 (lion meaning) */
 function newPath(){
   const P=newPath0(); S.againDone=S.againDone||[];
   const pick=AGAIN.filter(x=>BYW[x]&&!S.againDone.includes(x)).slice(0,6); const add=pick.map(x=>BYW[x].id).filter(id=>!P.words.includes(id));

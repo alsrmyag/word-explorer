@@ -162,3 +162,43 @@ volume|how loud a sound is, or how much space something fills
 stone|a small rock
 candle|wax with a wick you light
 bridge|a road over a river
+cut|to use scissors or a knife to make pieces
+raise|to lift up or make higher
+total|all added together
+pile up|to put things on top of each other
+go after|to move behind someone
+run ahead of|to go in front of
+turn away from|to look or move away
+stand beside|to stand next to
+find the answer|to solve
+help me remember|to remind
+flash unsteadily|to go on and off
+look around to learn|to explore
+very tired|exhausted
+her body steady|not falling
+let someone have a part|to share
+brag|to talk too proudly
+link|to join
+attach|to stick on
+turn down|to say no to
+skip|to not do something
+overlook|to not notice
+disregard|to not pay attention
+lessen|to make less
+swell|to get bigger
+patch|to cover a hole
+spread|to put all over
+wreck|to break badly
+smash|to break into pieces
+ruin|to spoil completely
+incomplete|not finished
+unfinished|not done yet
+dim|not bright
+brighten|to make brighter
+grab|to take quickly
+take|to get and keep
+let fall|to drop
+slip|to slide and fall
+tip over|to fall to one side
+pointed|with a sharp end
+pointy|with a sharp end
