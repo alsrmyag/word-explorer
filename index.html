@@ -489,6 +489,19 @@ near|adv|📍|close to something; not far|Other classes should not hear when our
 playground|n|🛝|a place outside where children play, with slides and swings|On the ___ we can run!|||2|놀이터|recipe,soil,price||ticket,trophy,price
 have fun|v|🥳|to enjoy yourself and have a good time|We can play and ___.|enjoy||2|재미있게 놀다|bake,scrub,spill||bake,scrub,sprinkle
 once again|adv|🔁|one more time|It's time to listen ___.|again||3|다시 한번|shallow,dusty,sour||sour,dusty,rotten
+pretend|v|🎭|to play that something is real when it is not|Lulu loves to ___. She says the sand is a cake!|make believe||3|~인 척하다, 흉내 내며 놀다|bake,scrub,spill||bake,scrub,sprinkle
+get in trouble|v|😬|to do something that makes someone upset with you|If you draw on the wall, you will ___.|||3|곤란해지다, 혼나다|bake,scrub,spill||bake,scrub,sprinkle
+swing|v|📘|to sit on a seat that hangs from ropes and move back and forth|Bruno loves to ___ too high on the playground.|||2|그네를 타다|bake,scrub,spill||bake,scrub,sprinkle
+shoo|v|🙅|a word you say to tell an animal or person to go away|The cats want Bruno and Lulu to go away. They say, "___!"|||3|훠이! 저리 가! (쫓아낼 때 하는 말)|bake,scrub,spill||bake,scrub,sprinkle
+not one bit|adv|🙅‍♀️|not at all; not even a little|"How do you like that?" "___."|not at all||3|하나도 안, 조금도 안|shallow,dusty,sour||sour,dusty,rotten
+bite|n|📘|the amount of food you take into your mouth at one time|Can I have one ___ of your cake?|||2|한 입|recipe,soil,price||ticket,trophy,puddle
+mixing bowl|n|🥣|a big bowl you use to mix food when you cook or bake|First we need a ___ to make the cake.|||2|반죽 그릇, 믹싱볼|recipe,soil,price||ticket,trophy,puddle
+not anymore|adv|📘|not now, but it was before|"That is my hat." "___. Now it is a mixing bowl!"|no longer||3|이제는 아니야|shallow,dusty,sour||sour,dusty,rotten
+flour|n|📘|a white powder made from wheat that you use to make bread and cake|Now we need ___ to make the cake.|||2|밀가루|recipe,soil,puddle||ticket,trophy,puddle
+both|pron|📘|the two things together; this one and that one|"Is it sand or flour?" "It is ___."|||2|둘 다|recipe,soil,price||ticket,trophy,puddle
+raisins|n|📘|small, sweet, dried grapes|Now we add ___ to the cake.|||2|건포도|recipe,soil,puddle||ticket,trophy,puddle
+acorns|n|📘|the nuts that grow on oak trees; squirrels love to eat them|Okay, they are ___. You like those, Bruno!|||2|도토리|recipe,soil,puddle||ticket,trophy,puddle
+take out|v|📘|to remove something from inside something else|Then I will ___ the raisins.|remove|put in|3|빼다, 꺼내다|bake,scrub,spill||bake,scrub,sprinkle
 @animal
 fragile|adj|🥚|easy to break|Be careful with the eggs because they are ___.|delicate/breakable|sturdy/strong|3|깨지기 쉬운|lend,fall,fast|o:sturdy:delicate,weak,breakable|scared,careful,hungry
 sturdy|adj|🌳💪|strong and not easy to break|The bird built its nest on a ___ branch.|strong/solid|fragile/flimsy|3|튼튼한|noise,mistake,chore|o:fragile:fast,rude,messy|scared,hungry,careful
@@ -1062,6 +1075,11 @@ slip|to slide and fall
 tip over|to fall to one side
 pointed|with a sharp end
 pointy|with a sharp end
+make believe|to pretend
+not at all|not even a little
+no longer|not anymore
+remove|to take away
+put in|to place inside
 </script>
 <script type="text/plain" id="lessonData">
 @L w1|The Fragile Nest
@@ -1308,6 +1326,10 @@ const STAGE4P={n:4, icon:'🧠', en:'Word Check', ko:'뜻 보고 단어 찾기',
 function STG(n){ return n===4&&S.today&&S.today.prio ? STAGE4P : STAGES[n-1]; }
 /* book "why?" questions (cause and effect, Elena's weak spot). Shown on step 4 of a priority day when the trigger word is in the path. */
 const BOOKQ=[
+  {w:'shoo', t:"Bruno and Lulu see the cats' cake. They want some. The cats say, 'Shoo! Shoo!'", q:"Why did the cats say 'Shoo!'?", a:'Because they wanted to keep their cake.', x:['Because they wanted to play.', 'Because they were scared of the squirrels.', 'Because the cake was sand.']},
+  {w:'raisins', t:"'Now we add raisins.' 'I do not like raisins.' 'Okay, they are acorns. You like those.'", q:'Why did Lulu say the raisins were acorns?', a:'Because Bruno does not like raisins.', x:['Because acorns are bigger.', 'Because she ran out of raisins.', 'Because Bruno is allergic to acorns.']},
+  {w:'pretend', t:"'Is it pretend water?' 'Water.' Lulu poured the water. Bruno got wet. 'Aarrgh!'", q:"Why did Bruno say 'Aarrgh!'?", a:'Because Lulu poured real water on him.', x:['Because he loves water.', 'Because he ate the cake.', 'Because the cats chased him.']},
+  {w:'ready', t:"'We cannot eat this.' 'I know. It is not ready.' '...even when it is ready.'", q:"Why can't they eat the cake?", a:'Because it is sand, not a real cake.', x:['Because it is too hot.', 'Because the cats ate it.', 'Because it has no sugar.']},
   {w:'balance', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'Maya walked along a chalk line without falling and kept her balance.', q:'What did she keep?', a:'her body steady', x:['her pockets full', 'her voice loud', 'her shoes dry']},
   {w:'share', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'Joon gave his sister half of his sandwich because he wanted to share.', q:'What did Joon do?', a:'let someone have a part', x:['threw the food away', 'kept all the food', 'hid the sandwich']},
   {w:'flicker', k:'cc', ws:'Context Clues', label:'문장 속 뜻 찾기', t:'During the storm, the hallway light began to flicker on and off.', q:'What did the light do?', a:'flash unsteadily', x:['stay bright all day', 'make a musical sound', 'change into a lamp']},
@@ -1354,8 +1376,8 @@ const WORDS=[], BYID={}, BYW={};
 /* Only words whose picture shows the meaning itself. Every other word is asked as "read the word, pick the meaning". */
 /* bank words that also came up in Elena's books: put them in the next path first */
 /* first the bank words seen in books, then oz's SR Vocabulary List (Set 1-3) in list order */
-const PRIO=['join','split','separate','plead','boast','accept','reject','decline','ignore','decrease','expand','mend','scatter','destroy','partial','collect','fade','catch','paint','juggle','drop','sharp','whistle','approach','dodge','impatient','safety','threat','respect','doubt','shun','rival','partner','referee','polished','create','rough','risk','trouble','alone','wide','frown','roar','arrive','decide','explain','follow','search','improve','invent','explore','notice','prepare','refuse','remind','share','solve','surprise','travel','visit','waste','gather','compare','deliver','invite','route','escape','review','discover','smooth','narrow','write','assist','trembling','clean','silent','increase','slippery','repair','select','polite','squeezed','protect','ancient','exhausted','sort','reply','appear','delicate','fortunate','admire','brave','curious','avoid','delicious','disappear','loose','divide','contain','observe','celebrate','certain','patient','enormous','message','imagine','balance','fair','measure','hurry','belong','guide','danger','pay','entire','exchange','beg','assignment','legend','location','flicker','amend','gush','opponent','abandoned','recite','ancestor','glance','eager','delight','tender','fragile','brief','fold','carry','erase','pleasant','equal','unfair','slim','thin','worsen','clear','cowardly','fearless','bold','courageous','keen','unexpected','respond','wonder','worry','anger','joy','pain','respectful','courteous','roll'];
-const PIC=new Set(['peek','cloudy','sunny','climb','map','fossil','throw','price','tool','experiment','pour','ticket','station','correct','loud','ghost','trophy','strong','smile','cry','gift','party','dance','surprised','quiet','sleepy','angry','silly','grow','seal','scarf','write','hippo','stop sign','playground']);
+const PRIO=['mix','ready','join','split','separate','plead','boast','accept','reject','decline','ignore','decrease','expand','mend','scatter','destroy','partial','collect','fade','catch','paint','juggle','drop','sharp','whistle','approach','dodge','impatient','safety','threat','respect','doubt','shun','rival','partner','referee','polished','create','rough','risk','trouble','alone','wide','frown','roar','arrive','decide','explain','follow','search','improve','invent','explore','notice','prepare','refuse','remind','share','solve','surprise','travel','visit','waste','gather','compare','deliver','invite','route','escape','review','discover','smooth','narrow','write','assist','trembling','clean','silent','increase','slippery','repair','select','polite','squeezed','protect','ancient','exhausted','sort','reply','appear','delicate','fortunate','admire','brave','curious','avoid','delicious','disappear','loose','divide','contain','observe','celebrate','certain','patient','enormous','message','imagine','balance','fair','measure','hurry','belong','guide','danger','pay','entire','exchange','beg','assignment','legend','location','flicker','amend','gush','opponent','abandoned','recite','ancestor','glance','eager','delight','tender','fragile','brief','fold','carry','erase','pleasant','equal','unfair','slim','thin','worsen','clear','cowardly','fearless','bold','courageous','keen','unexpected','respond','wonder','worry','anger','joy','pain','respectful','courteous','roll'];
+const PIC=new Set(['peek','cloudy','sunny','climb','map','fossil','throw','price','tool','experiment','pour','ticket','station','correct','loud','ghost','trophy','strong','smile','cry','gift','party','dance','surprised','quiet','sleepy','angry','silly','grow','seal','scarf','write','hippo','stop sign','playground','mixing bowl']);
 function pic(w){ return w.pic?w.em:`<span class="kopic">${esc(w.ko)}</span>`; }
 (function(){
   let isl=null;
@@ -1416,8 +1438,10 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 const lc=a=>a.map(x=>x.toLowerCase());
-function filled(w){ return w.sent.replace('___',w.word); }
-function sentHTML(w){ return esc(w.sent).replace('___','<b>'+esc(w.word)+'</b>'); }
+/* capitalize the word when the blank starts a sentence ("___! Go away!" -> "Shoo!") */
+function wAt(w){ const i=w.sent.indexOf('___'), pre=w.sent.slice(0,i).trimEnd(); return (!pre||/[.!?"“]$/.test(pre))? w.word.charAt(0).toUpperCase()+w.word.slice(1) : w.word; }
+function filled(w){ return w.sent.replace('___',wAt(w)); }
+function sentHTML(w){ return esc(w.sent).replace('___','<b>'+esc(wAt(w))+'</b>'); }
 function close(a,b){
   if(a.word===b.word) return true;
   const as=lc(a.syn),bs=lc(b.syn),aa=lc(a.ant),ba=lc(b.ant);
@@ -1837,9 +1861,9 @@ function makeQ(n, w){
     return {n, w, key:w.id, layout:'one',
       opts:shuffle([w].concat(d.slice(0,3))).map(x=>({label:x.def, ok:x===w, word:x.word, say:x.def})),
       ws:'Context Clues',
-      head:`<div class="prompt"><div class="txt sent">${sentHTML(w)}</div><button class="speak" data-say="${esc(w.sent.replace('___',w.word))}">🔊</button></div>
+      head:`<div class="prompt"><div class="txt sent">${sentHTML(w)}</div><button class="speak" data-say="${esc(filled(w))}">🔊</button></div>
             <div class="row"><button class="hint" id="kohint">🇰🇷 한국어 힌트</button></div>`,
-      ask:`What does <b>${esc(w.word)}</b> mean?`, dm:true, say:`${w.sent.replace('___',w.word)} What does ${w.word} mean?`};
+      ask:`What does <b>${esc(w.word)}</b> mean?`, dm:true, say:`${filled(w)} What does ${w.word} mean?`};
   }
   if(n===1){
     const used=new Set([w.em]); const tw=TW();

@@ -78,6 +78,19 @@ near|adv|📍|close to something; not far|Other classes should not hear when our
 playground|n|🛝|a place outside where children play, with slides and swings|On the ___ we can run!|||2|놀이터|recipe,soil,price||ticket,trophy,price
 have fun|v|🥳|to enjoy yourself and have a good time|We can play and ___.|enjoy||2|재미있게 놀다|bake,scrub,spill||bake,scrub,sprinkle
 once again|adv|🔁|one more time|It's time to listen ___.|again||3|다시 한번|shallow,dusty,sour||sour,dusty,rotten
+pretend|v|🎭|to play that something is real when it is not|Lulu loves to ___. She says the sand is a cake!|make believe||3|~인 척하다, 흉내 내며 놀다|bake,scrub,spill||bake,scrub,sprinkle
+get in trouble|v|😬|to do something that makes someone upset with you|If you draw on the wall, you will ___.|||3|곤란해지다, 혼나다|bake,scrub,spill||bake,scrub,sprinkle
+swing|v|📘|to sit on a seat that hangs from ropes and move back and forth|Bruno loves to ___ too high on the playground.|||2|그네를 타다|bake,scrub,spill||bake,scrub,sprinkle
+shoo|v|🙅|a word you say to tell an animal or person to go away|The cats want Bruno and Lulu to go away. They say, "___!"|||3|훠이! 저리 가! (쫓아낼 때 하는 말)|bake,scrub,spill||bake,scrub,sprinkle
+not one bit|adv|🙅‍♀️|not at all; not even a little|"How do you like that?" "___."|not at all||3|하나도 안, 조금도 안|shallow,dusty,sour||sour,dusty,rotten
+bite|n|📘|the amount of food you take into your mouth at one time|Can I have one ___ of your cake?|||2|한 입|recipe,soil,price||ticket,trophy,puddle
+mixing bowl|n|🥣|a big bowl you use to mix food when you cook or bake|First we need a ___ to make the cake.|||2|반죽 그릇, 믹싱볼|recipe,soil,price||ticket,trophy,puddle
+not anymore|adv|📘|not now, but it was before|"That is my hat." "___. Now it is a mixing bowl!"|no longer||3|이제는 아니야|shallow,dusty,sour||sour,dusty,rotten
+flour|n|📘|a white powder made from wheat that you use to make bread and cake|Now we need ___ to make the cake.|||2|밀가루|recipe,soil,puddle||ticket,trophy,puddle
+both|pron|📘|the two things together; this one and that one|"Is it sand or flour?" "It is ___."|||2|둘 다|recipe,soil,price||ticket,trophy,puddle
+raisins|n|📘|small, sweet, dried grapes|Now we add ___ to the cake.|||2|건포도|recipe,soil,puddle||ticket,trophy,puddle
+acorns|n|📘|the nuts that grow on oak trees; squirrels love to eat them|Okay, they are ___. You like those, Bruno!|||2|도토리|recipe,soil,puddle||ticket,trophy,puddle
+take out|v|📘|to remove something from inside something else|Then I will ___ the raisins.|remove|put in|3|빼다, 꺼내다|bake,scrub,spill||bake,scrub,sprinkle
 @animal
 fragile|adj|🥚|easy to break|Be careful with the eggs because they are ___.|delicate/breakable|sturdy/strong|3|깨지기 쉬운|lend,fall,fast|o:sturdy:delicate,weak,breakable|scared,careful,hungry
 sturdy|adj|🌳💪|strong and not easy to break|The bird built its nest on a ___ branch.|strong/solid|fragile/flimsy|3|튼튼한|noise,mistake,chore|o:fragile:fast,rude,messy|scared,hungry,careful
