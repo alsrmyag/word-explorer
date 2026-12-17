@@ -91,6 +91,21 @@ both|pron|📘|the two things together; this one and that one|"Is it sand or flo
 raisins|n|📘|small, sweet, dried grapes|Now we add ___ to the cake.|||2|건포도|recipe,soil,puddle||ticket,trophy,puddle
 acorns|n|📘|the nuts that grow on oak trees; squirrels love to eat them|Okay, they are ___. You like those, Bruno!|||2|도토리|recipe,soil,puddle||ticket,trophy,puddle
 take out|v|📘|to remove something from inside something else|Then I will ___ the raisins.|remove|put in|3|빼다, 꺼내다|bake,scrub,spill||bake,scrub,sprinkle
+pebbles|n|📘|small, smooth, round stones|They are not acorns. They are ___ pretending to be acorns!|stones||2|조약돌, 자갈|recipe,soil,puddle||ticket,trophy,puddle
+not even|adv|📘|a stronger way to say not; not this one either|No, they are ___ acorns. They are pebbles!|||3|~조차 아닌, ~도 아닌|shallow,dusty,sour||sour,dusty,rotten
+all gone|adj|📘|used up, so there is nothing left|I ate it. Look, our cake is ___.|||2|다 없어진, 하나도 안 남은|shallow,dusty,sour||sour,dusty,rotten
+I bet|v|📘|I am almost sure|Their cake was very good, but ___ it was not as good as yours.|||3|분명 ~일 거야, ~라고 확신해|bake,scrub,spill||bake,scrub,sprinkle
+as good as|adv|📘|just as nice as something else; not worse|I bet their cake was not ___ yours.|||3|~만큼 좋은|shallow,dusty,sour||sour,dusty,rotten
+princess|n|👸|the daughter of a king and queen|Lulu wears a pink hat. Is she a pretend ___?|||2|공주|recipe,soil,puddle||ticket,trophy,puddle
+pirate|n|📘|a person who sails on the sea and steals from other ships|I will be a ___ and look for gold on my ship!|||2|해적|recipe,soil,puddle||ticket,trophy,puddle
+if I have to|adv|📘|only because I must, not because I want to|Okay, I will be a pirate ___.|||3|꼭 해야 한다면, 어쩔 수 없다면|shallow,dusty,sour||sour,dusty,rotten
+time-out|n|📘|a short time when a child must sit alone and not play, because they did something wrong|I cannot play. I am in a ___.|||3|타임아웃 (벌로 잠깐 혼자 앉아 있기)|recipe,soil,puddle||ticket,trophy,puddle
+pump|v|📘|to swing your legs back and forth to make a swing go higher|If we both ___ our legs, the swing will go high!|||3|(그네를) 발을 굴러 움직이다|bake,scrub,spill||bake,scrub,sprinkle
+slide|v|📘|to move smoothly down something, like going down a slide|We can ___ down from the top of the playground.|glide||2|미끄러지다, 미끄럼 타다|bake,scrub,spill||bake,scrub,sprinkle
+push|v|📘|to press on something to move it away from you|If we both ___, the bench will move!|shove|pull|2|밀다|bake,scrub,spill|o:pull:shove,press,move|bake,scrub,sprinkle
+worms|n|🪱|long, thin, soft animals with no legs that live in the dirt|Birds can fly. Birds eat ___.|||2|(땅속) 벌레, 지렁이|recipe,soil,puddle||ticket,trophy,puddle
+your turn|n|📘|the time when it is you, not someone else, who plays next|I went first. Now it is ___!|||2|네 차례|recipe,soil,puddle||ticket,trophy,puddle
+what else|adv|📘|what more; what other thing|I know you are my friend. ___ are you?|||3|그 밖에 또 뭐|shallow,dusty,sour||sour,dusty,rotten
 @animal
 fragile|adj|🥚|easy to break|Be careful with the eggs because they are ___.|delicate/breakable|sturdy/strong|3|깨지기 쉬운|lend,fall,fast|o:sturdy:delicate,weak,breakable|scared,careful,hungry
 sturdy|adj|🌳💪|strong and not easy to break|The bird built its nest on a ___ branch.|strong/solid|fragile/flimsy|3|튼튼한|noise,mistake,chore|o:fragile:fast,rude,messy|scared,hungry,careful

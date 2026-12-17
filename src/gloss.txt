@@ -207,3 +207,9 @@ not at all|not even a little
 no longer|not anymore
 remove|to take away
 put in|to place inside
+stones|small rocks
+glide|to move smoothly
+shove|to push hard
+pull|to move something toward you
+press|to push on something
+move|to go from one place to another
