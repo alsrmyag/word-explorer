@@ -106,6 +106,18 @@ push|v|📘|to press on something to move it away from you|If we both ___, the b
 worms|n|🪱|long, thin, soft animals with no legs that live in the dirt|Birds can fly. Birds eat ___.|||2|(땅속) 벌레, 지렁이|recipe,soil,puddle||ticket,trophy,puddle
 your turn|n|📘|the time when it is you, not someone else, who plays next|I went first. Now it is ___!|||2|네 차례|recipe,soil,puddle||ticket,trophy,puddle
 what else|adv|📘|what more; what other thing|I know you are my friend. ___ are you?|||3|그 밖에 또 뭐|shallow,dusty,sour||sour,dusty,rotten
+right back|adv|📘|again very soon, after only a short time away|I know what to do. And I will be ___.|||3|금방 (돌아오는)|shallow,dusty,sour||sour,dusty,rotten
+count to ten|v|📘|to say the numbers 1, 2, 3 ... up to 10|While she waits, Lulu will ___. One, two, three ...|||2|10까지 세다|bake,scrub,spill||bake,scrub,sprinkle
+spell|v|📘|to say or write the letters of a word in the right order|I am going to ___ my name: L-U-L-U.|||2|철자를 말하다/쓰다|bake,scrub,spill||bake,scrub,sprinkle
+be back|v|📘|to return to a place|Wait here. I will ___ soon!|return|leave|2|돌아오다|bake,scrub,spill||bake,scrub,sprinkle
+over|adj|📘|finished; done|Bruno! Your time-out is ___. Let's play!|finished|starting|2|끝난|shallow,dusty,sour|o:starting:finished,done,ended|sour,dusty,rotten
+ask|v|📘|to say a question so someone will tell you something|How do you know? I went to ___.|||2|물어보다|bake,scrub,spill|o:answer:question,request,beg|bake,scrub,sprinkle
+all it took|n|📘|the only thing that was needed|"I asked." "Was that ___?" "Yes."|||3|그거면 됐던 것 (그것만 하면 됐어)|recipe,soil,puddle||ticket,trophy,puddle
+swings|n|📘|seats that hang from ropes or chains so you can move back and forth|Let's play on the ___ at the playground!|||2|그네|recipe,soil,puddle||ticket,trophy,puddle
+bench|n|📘|a long seat for two or more people, often in a park|Lulu sits on the ___ in the park.|||2|벤치, 긴 의자|recipe,soil,puddle||ticket,trophy,puddle
+sigh|v|📘|to breathe out a long, loud breath because you are sad, tired, or upset|Bruno will ___. "Not again!"|||3|한숨 쉬다|bake,scrub,spill||bake,scrub,sprinkle
+too late|adj|📘|after the time when something can still happen|The book is ending. You are ___!|||2|너무 늦은|shallow,dusty,sour|o:early:tardy,delayed,behind|sour,dusty,rotten
+the end|n|📘|the last part of a story; there is no more|The last page of the book says "___."|||2|끝 (이야기의 마지막)|recipe,soil,puddle||ticket,trophy,puddle
 @animal
 fragile|adj|🥚|easy to break|Be careful with the eggs because they are ___.|delicate/breakable|sturdy/strong|3|깨지기 쉬운|lend,fall,fast|o:sturdy:delicate,weak,breakable|scared,careful,hungry
 sturdy|adj|🌳💪|strong and not easy to break|The bird built its nest on a ___ branch.|strong/solid|fragile/flimsy|3|튼튼한|noise,mistake,chore|o:fragile:fast,rude,messy|scared,hungry,careful

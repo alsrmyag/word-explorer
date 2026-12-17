@@ -213,3 +213,13 @@ shove|to push hard
 pull|to move something toward you
 press|to push on something
 move|to go from one place to another
+return|to come back
+finished|done
+starting|beginning
+done|finished
+ended|came to the end
+question|to ask
+request|to ask for
+tardy|late
+delayed|made late
+behind|late, not on time
